@@ -240,6 +240,20 @@ python -m pytest tests/
 ruff check .
 ```
 
+## Upstream & License
+
+This project is based on [`jiji262/douyin-downloader`](https://github.com/jiji262/douyin-downloader) (MIT License).
+
+The public snapshot preserves the upstream MIT license and original copyright notice `Copyright (c) 2026 jiji262`, listed together with `Copyright (c) 2026 ystwo1314` in [LICENSE](LICENSE).
+
+Changes in the public snapshot relative to upstream:
+
+- Removed the Douyin batch entry points and related modes (profile, likes, collections, music, and similar batch crawl entry points); the CLI no longer exposes those Douyin batch commands.
+- Added a yt-dlp download channel for YouTube, TikTok, and other yt-dlp supported sites. Downloads, cookies, quality selection, rate limiting, and retries are provided through this channel.
+- Douyin links are not supported in the CLI: the program rejects them and points to the desktop client. The public snapshot contains no Douyin request signing and no real browser session.
+
+Apart from these changes, the public snapshot keeps only the command-line download path; the desktop client and its additional features are not part of this repository.
+
 ## License
 
 MIT License. The copyright notice for this project is:
@@ -249,7 +263,7 @@ Copyright (c) 2026 jiji262
 Copyright (c) 2026 ystwo1314
 ```
 
-See [LICENSE](LICENSE) for the full text. This project is derived from the MIT-licensed [`jiji262/douyin-downloader`](https://github.com/jiji262/douyin-downloader); the original copyright notice is preserved.
+See [LICENSE](LICENSE) for the full text. See “Upstream & License” above for attribution and public-snapshot changes.
 
 ## Third-party components
 

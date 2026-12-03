@@ -240,6 +240,20 @@ python -m pytest tests/
 ruff check .
 ```
 
+## 上游与许可
+
+本项目基于 [`jiji262/douyin-downloader`](https://github.com/jiji262/douyin-downloader)（MIT License）开发。
+
+公开版保留上游的 MIT 许可证和原始版权声明 `Copyright (c) 2026 jiji262`，并在 [LICENSE](LICENSE) 中与 `Copyright (c) 2026 ystwo1314` 一并列出。
+
+公开版相对上游的主要改动：
+
+- 移除抖音批量入口及相关模式（主页、点赞、合集、音乐等批量抓取入口），CLI 不再提供这些抖音批量下载命令。
+- 新增基于 yt-dlp 的下载通道，负责 YouTube、TikTok 及其他 yt-dlp 支持的站点；下载、Cookie、画质、限速与重试等能力通过该通道提供。
+- CLI 不支持抖音链接：程序会直接拒绝并提示使用桌面客户端；公开版不包含抖音请求签名和真实浏览器会话。
+
+除上述改动外，公开版只保留命令行下载链路；桌面客户端及其附加功能不在本仓库中。
+
 ## 许可证
 
 MIT License。本项目的版权声明为：
@@ -249,7 +263,7 @@ Copyright (c) 2026 jiji262
 Copyright (c) 2026 ystwo1314
 ```
 
-完整文本见 [LICENSE](LICENSE)。本项目源自 MIT 许可的 [`jiji262/douyin-downloader`](https://github.com/jiji262/douyin-downloader)，原始版权声明已保留。
+完整文本见 [LICENSE](LICENSE)。上游归属与公开版改动见上一节「上游与许可」。
 
 ## 第三方组件
 
