@@ -4,7 +4,7 @@
 
 ## 项目简介
 
-`douyin-loaders` 是一个命令行媒体下载工具，用于保存你有权使用的内容。本仓库是公开的 CLI 快照，只包含命令行下载链路；桌面客户端不在本仓库中。
+`douyin-loaders` 是一个命令行媒体下载工具，用于保存你有权使用的内容。本仓库是公开的 CLI 快照，只包含命令行下载链路；桌面客户端作为独立图形发行版提供，界面见下文「桌面客户端」。
 
 下载能力通过 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 提供，适用于 YouTube、TikTok 以及其他 yt-dlp 支持的站点。抖音链接在 CLI 中不支持：程序会直接拒绝并提示使用桌面客户端。
 
@@ -28,11 +28,45 @@
 
 - 抖音链接。CLI 会拒绝并提示使用桌面客户端；本仓库不包含抖音请求签名和真实浏览器会话。
 - `--hot-board` 与 `--search`。参数保留，但它们访问抖音 Web 接口，在当前构建中会给出明确错误提示。
-- 桌面客户端、图形界面及其附加功能。
+- 本仓库源码不包含桌面客户端、图形界面及其附加功能；桌面客户端的界面与能力见「桌面客户端」一节。
+
+## 桌面客户端
+
+「流量池」是面向本地素材管理的桌面客户端，作为独立图形发行版提供；本仓库只包含 CLI 源码，CLI 仍可单独安装和使用。当前桌面客户端以 Windows 发行版提供。
+
+桌面客户端适合需要图形化下载、素材整理、转码、字幕和封面处理的用户。抖音链接请在桌面客户端中使用；CLI 会直接拒绝抖音链接。
+
+### 能力与免费/付费边界
+
+| 能力 | 免费版 | Studio |
+| --- | --- | --- |
+| 单链接下载、归档自己的作品 | 支持 | 支持 |
+| 素材库浏览，按标题、作者、时间、来源检索与排序 | 支持 | 支持 |
+| 素材库标签、重复检测、批量整理与导出 | - | 支持 |
+| 转码 | - | 支持 |
+| 字幕生成 | - | 支持 |
+| 封面与切片 | - | 支持 |
+| 多源素材导入与管理 | - | 支持 |
+| 多平台导出 | - | 支持 |
+| Studio 套餐与权益管理 | - | 支持 |
+
+下载本身保持免费；未开通 Studio 不影响单链接下载和归档自己的作品。Studio 套餐、价格与具体权益以客户端内展示为准。
+
+### 界面截图
+
+| 下载工作台 | 素材库 |
+| --- | --- |
+| ![下载工作台](img/desktop/desktop-workbench.png) | ![素材库](img/desktop/desktop-library.png) |
+
+| Studio 套餐 | 设置 |
+| --- | --- |
+| ![Studio 套餐](img/desktop/desktop-plans.png) | ![设置](img/desktop/desktop-settings.png) |
+
+截图使用测试数据目录，未包含账号、订单或个人信息。
 
 ## 环境要求
 
-- Python 3.9 及以上，以 `pyproject.toml` 中的 `requires-python = ">=3.9"` 为准。
+- Python 3.10 及以上，以 `pyproject.toml` 中的 `requires-python = ">=3.10"` 为准。
 - 系统 `ffmpeg`。视频与音频合并、部分格式重封装需要它在 `PATH` 中。
 - Node.js 或 Deno。`yt-dlp-ejs` 需要 JavaScript 运行时来处理 YouTube 的签名与 n-challenge；缺少时可能出现 `Requested format is not available`。
 - 能访问目标站点的网络环境。
@@ -270,6 +304,10 @@ Copyright (c) 2026 ystwo1314
 | FastAPI（可选） | REST API | MIT |
 | uvicorn（可选） | ASGI 服务器 | BSD-3-Clause |
 | pydantic（可选） | 请求与响应模型 | MIT |
+| pytest（开发） | 测试框架 | MIT |
+| pytest-asyncio（开发） | 异步测试支持 | Apache-2.0 |
+| ruff（开发） | 代码检查 | MIT |
+| hypothesis（开发） | 属性测试 | MPL-2.0 |
 | FFmpeg（系统依赖，不随仓库分发） | 媒体合并与重封装 | 取决于具体构建，通常为 LGPL 或 GPL |
 
 各组件以其上游许可证为准。

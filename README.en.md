@@ -4,7 +4,7 @@
 
 ## Overview
 
-`douyin-loaders` is a command-line media downloader for content you have the rights to use. This repository is the public CLI snapshot and contains only the command-line download path; the desktop client is not part of this repository.
+`douyin-loaders` is a command-line media downloader for content you have the rights to use. This repository is the public CLI snapshot and contains only the command-line download path; the desktop client is distributed separately as a graphical release and is shown in “Desktop App” below.
 
 Downloads are provided through [yt-dlp](https://github.com/yt-dlp/yt-dlp) and work with YouTube, TikTok, and other sites supported by yt-dlp. Douyin links are not supported in the CLI: the program rejects them and points to the desktop client.
 
@@ -28,11 +28,45 @@ Not supported:
 
 - Douyin links. The CLI rejects them and points to the desktop client; this repository has no Douyin request signing and no real browser session.
 - `--hot-board` and `--search`. The flags are kept, but they call Douyin web endpoints and fail with a clear error in this build.
-- The desktop client, graphical interface, and its additional features.
+- This repository's source does not include the desktop client, its graphical interface, or its additional features; see “Desktop App” for its interface and capabilities.
+
+## Desktop App
+
+“流量池” is a desktop client for local media management, distributed as a separate graphical release. This repository contains the CLI source only; the CLI remains independently installable. The desktop client is currently distributed for Windows.
+
+The desktop client is intended for users who want graphical downloads, media organization, transcoding, subtitles, and cover processing. Use Douyin links in the desktop client; the CLI rejects them.
+
+### Capabilities and free/Studio boundary
+
+| Capability | Free | Studio |
+| --- | --- | --- |
+| Single-link downloads and archiving your own works | Yes | Yes |
+| Library browsing, search and sorting by title, author, time, or source | Yes | Yes |
+| Library tags, duplicate detection, batch organization, and export | - | Yes |
+| Transcoding | - | Yes |
+| Subtitle generation | - | Yes |
+| Covers and clips | - | Yes |
+| Multi-source import and management | - | Yes |
+| Multi-platform export | - | Yes |
+| Studio plans and entitlement management | - | Yes |
+
+Downloads remain free; not having Studio does not affect single-link downloads or archiving your own works. Studio plans, prices, and exact entitlements are shown in the client.
+
+### Screenshots
+
+| Download workbench | Library |
+| --- | --- |
+| ![Download workbench](img/desktop/desktop-workbench.png) | ![Library](img/desktop/desktop-library.png) |
+
+| Studio plans | Settings |
+| --- | --- |
+| ![Studio plans](img/desktop/desktop-plans.png) | ![Settings](img/desktop/desktop-settings.png) |
+
+Captured with a test data directory; no account, order, or personal information is included.
 
 ## Requirements
 
-- Python 3.9 or newer, as declared by `requires-python = ">=3.9"` in `pyproject.toml`.
+- Python 3.10 or newer, as declared by `requires-python = ">=3.10"` in `pyproject.toml`.
 - A system `ffmpeg` binary. Video/audio merging and some format remuxing require it on `PATH`.
 - Node.js or Deno. `yt-dlp-ejs` needs a JavaScript runtime for YouTube signature and n-challenge handling; without one you may see `Requested format is not available`.
 - Network access to the target sites.
@@ -270,6 +304,10 @@ See [LICENSE](LICENSE) for the full text.
 | FastAPI (optional) | REST API | MIT |
 | uvicorn (optional) | ASGI server | BSD-3-Clause |
 | pydantic (optional) | Request and response models | MIT |
+| pytest (development) | Test framework | MIT |
+| pytest-asyncio (development) | Async test support | Apache-2.0 |
+| ruff (development) | Linting | MIT |
+| hypothesis (development) | Property-based testing | MPL-2.0 |
 | FFmpeg (system dependency, not bundled) | Media merging and remuxing | Depends on the build, usually LGPL or GPL |
 
 Refer to each upstream project for the authoritative license terms.
