@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "douyin-loaders"
+version = "2.0.0"
+description = "Command-line media downloader for content you have the rights to use"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = [
+    "aiohttp>=3.9.0",
+    # storage/file_manager.py imports httpx at runtime.
+    "httpx>=0.25",
+    "aiofiles>=23.2.1",
+    "aiosqlite>=0.19.0",
+    "rich>=13.7.0",
+    "pyyaml>=6.0.1",
+    "python-dateutil>=2.8.2",
+    # yt-dlp download channel: YouTube / TikTok and other supported sites.
+    "yt-dlp>=2026.10.26",
+    # Bundled YouTube signature / n-challenge solver.
+    "yt-dlp-ejs>=0.8.0",
+]
+
+[project.optional-dependencies]
+browser = [
+    "playwright>=1.40.0",
+]
+server = [
+    "fastapi>=0.100",
+    "uvicorn>=0.23",
+    "pydantic>=2.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "ruff>=0.4.0",
+    "httpx>=0.25",
+    "hypothesis>=6.0",
+]
+all = [
+    "douyin-loaders[browser,server,dev]",
+]
+
+[project.scripts]
+douyin-dl = "cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["cli*", "core*", "auth*", "config*", "control*", "storage*", "utils*", "tools*", "server*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = [
+  "ignore:Exception in thread Thread-.*_connection_worker_thread:pytest.PytestUnhandledThreadExceptionWarning",
+]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
