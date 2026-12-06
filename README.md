@@ -274,6 +274,12 @@ python -m pytest tests/
 ruff check .
 ```
 
+## 社区
+
+想讨论或反馈可以扫码加入圈子：
+
+<a href="https://qm.qq.com/q/3El9RpQlYk"><img src="img/community-qr.png" alt="流量池交流群二维码" width="200" /></a>
+
 ## 许可证
 
 Based on jiji262/douyin-downloader (MIT)。原始版权声明已保留。
@@ -315,3 +321,5 @@ Copyright (c) 2026 ystwo1314
 ## 合规说明
 
 请只下载你拥有、已获得许可，或适用法律允许保存的内容。不要将本工具用于重新上传、再分发，或规避技术保护措施。平台接口和站点规则可能变化，部分功能可能随时不可用。
+
+侵权投诉：`ystwo1314@163.com`。

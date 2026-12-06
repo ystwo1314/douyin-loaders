@@ -274,6 +274,12 @@ python -m pytest tests/
 ruff check .
 ```
 
+## Community
+
+Want to discuss or report issues? Scan the code to join the community:
+
+<a href="https://qm.qq.com/q/3El9RpQlYk"><img src="img/community-qr.png" alt="Community QR code" width="200" /></a>
+
 ## License
 
 Based on jiji262/douyin-downloader (MIT). Original copyright notices retained.
@@ -315,3 +321,5 @@ Refer to each upstream project for the authoritative license terms.
 ## Compliance
 
 Download only material you own, are licensed to use, or that applicable law permits you to save. Do not use this tool for re-uploading, redistribution, or circumventing technical protection measures. Platform interfaces and site policies may change, and features may become unavailable at any time.
+
+Infringement / takedown requests: `ystwo1314@163.com`.
