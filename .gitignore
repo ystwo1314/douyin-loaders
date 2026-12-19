@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+build/
+dist/
+dist-stage/
+pip-wheel-metadata/
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+htmlcov/
+# Runtime output
+Downloaded/
+Transcripts/
+logs/
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+# Local config and secrets
+config*.yml
+!config.example.yml
+.cookies.json
+.cookies.json*
+config/cookies.json
+license.dat
+license.dat*
+install.json
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.crt
+# Local packaging / build artifacts
+*.spec
+*.spec.bak
+warn-*.txt
+artifacts/
+.screenshots/
+.tmp/
+.tmp_*/
+.toolchain/
+asr-component-dist/
+webview/
+# Editor / agent local files
+.trae/
+.trae-html-share-packages/
+.claude/
+.idea/
+.vscode/
+.omx/
+.omc/
+.gstack/
+# OS files
+.DS_Store

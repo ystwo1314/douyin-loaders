@@ -1,0 +1,75 @@
+# Public CLI example. Copy to config.yml and edit.
+#
+# This CLI download channel uses yt-dlp for platforms such as YouTube and
+# TikTok. Douyin links are rejected by design and must be handled by the
+# private desktop client.
+
+link:
+  - https://www.youtube.com/watch?v=YOUR_VIDEO_ID
+
+path: ./Downloaded/
+
+# Media assets to save.
+video: true
+music: false
+cover: false
+avatar: false
+json: false
+
+start_time: ""
+end_time: ""
+
+folderstyle: true
+
+# Available variables:
+#   {id} {title} {author} {author_id} {date} {year} {month} {day}
+#   {time} {timestamp} {type} {mode}
+filename_template: "{date}_{title}_{id}"
+folder_template: "{date}_{title}_{id}"
+author_dir: "nickname"
+
+thread: 5
+retry_times: 3
+rate_limit: 2
+proxy: ""
+database: true
+database_path: dy_downloader.db
+
+# highest / lowest / 1440p / 1080p / 720p / 540p / 480p / 360p
+video_quality: highest
+
+progress:
+  quiet_logs: true
+
+# Download completion notifications (optional).
+notifications:
+  enabled: false
+  on_success: true
+  on_failure: true
+  providers: []
+  # providers:
+  #   - type: bark
+  #     url: https://api.day.app/YOUR_DEVICE_KEY
+  #   - type: telegram
+  #     bot_token: "123456:ABC..."
+  #     chat_id: "987654321"
+  #   - type: webhook
+  #     url: https://example.com/hooks/download
+  #     extra_body:
+  #       msgtype: text
+
+# REST API server mode (optional; requires fastapi + uvicorn).
+server:
+  max_jobs: 500
+  job_ttl_seconds: 86400
+
+# yt-dlp download channel.
+# cookies_mode:
+#   none    - no cookies, public content only
+#   file    - Netscape cookies.txt referenced by cookies_file
+#   browser - read cookies directly from a local browser
+ytdlp:
+  cookies_mode: "none"
+  cookies_file: ""
+  cookies_browser: "edge"
+  cookies_browser_profile: ""
